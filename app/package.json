@@ -80,5 +80,10 @@
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*)"
     ]
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "postcss": ">=8.5.23 <9",
+    "glob@>=13 <14.0.6": "^14.0.6",
+    "minimatch@>=7 <11.0.10": "^11.0.10"
+  }
 }
