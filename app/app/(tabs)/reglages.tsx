@@ -457,7 +457,7 @@ export default function ReglagesScreen() {
           accessibilityLabel="Revoir l'introduction"
           accessibilityRole="button"
         >
-          <Text style={[styles.label, { color: colors.text }]}>Revoir l'introduction</Text>
+          <Text style={[styles.label, { color: colors.text }]}>Revoir l&apos;introduction</Text>
           <Text style={{ color: colors.textSecondary, fontSize: 18 }}>›</Text>
         </PressableA11y>
       </View>

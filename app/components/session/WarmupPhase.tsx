@@ -79,7 +79,7 @@ export function WarmupPhase({ exerciseName, workWeight, plateStep = 2, onStart }
           onPress={onStart}
           style={styles.skipLink}
         >
-          <Text style={[styles.skipLinkText, { color: colors.textSecondary }]}>Passer l'échauffement</Text>
+          <Text style={[styles.skipLinkText, { color: colors.textSecondary }]}>Passer l&apos;échauffement</Text>
         </PressableA11y>
       </ScrollView>
     </View>

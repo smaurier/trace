@@ -7,13 +7,6 @@ import {
   Inter_700Bold,
   Inter_900Black,
 } from '@expo-google-fonts/inter';
-
-Sentry.init({
-  dsn: 'https://adda69eec47e45671f9358dc393007a8@o4511610198491136.ingest.de.sentry.io/4511610200850512',
-  enabled: !__DEV__,
-  environment: __DEV__ ? 'development' : 'production',
-  tracesSampleRate: 0,
-});
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useURL } from 'expo-linking';
 import { Stack, useRouter } from 'expo-router';
@@ -41,6 +34,13 @@ import { createNotificationScheduler } from '@/services/createNotificationSchedu
 import { NotificationService } from '@/services/NotificationService';
 import type { NotifSettings } from '@/services/NotificationService';
 import type { ThemePreference, UnitsPreference } from '@/services/settingsUtils';
+
+Sentry.init({
+  dsn: 'https://adda69eec47e45671f9358dc393007a8@o4511610198491136.ingest.de.sentry.io/4511610200850512',
+  enabled: !__DEV__,
+  environment: __DEV__ ? 'development' : 'production',
+  tracesSampleRate: 0,
+});
 
 const NOTIF_KEY = 'notif_settings';
 
@@ -169,7 +169,6 @@ function RootLayoutNav({ onboardingDone }: { onboardingDone: boolean }) {
 
   useEffect(() => {
     if (!onboardingDone) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       router.replace('/onboarding' as any);
     }
   }, [onboardingDone, router]);

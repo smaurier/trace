@@ -133,7 +133,7 @@ export function BrzyckiCalibrationSheet({
           <>
             <Text style={[styles.title, { color: colors.text }]}>Combien de reps ?</Text>
             <Text style={[styles.body, { color: colors.textSecondary }]}>
-              Réalise tes reps jusqu'à l'échec (max 12). Note le nombre complété.
+              Réalise tes reps jusqu&apos;à l&apos;échec (max 12). Note le nombre complété.
             </Text>
             <BottomSheetTextInput
               style={[styles.input, {

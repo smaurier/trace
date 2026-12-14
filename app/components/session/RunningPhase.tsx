@@ -75,12 +75,6 @@ function formatLastLog(log: LastSetLog, isCardio: boolean, isDuration: boolean, 
   return `Dernière fois : ${log.repsDone} rép${weightStr}`;
 }
 
-function formatTime(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
-
 function parseMuscleGroups(json: string): string[] {
   try { return JSON.parse(json) as string[]; }
   catch { return []; }

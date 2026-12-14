@@ -99,13 +99,13 @@ export function SettingsIntroScreen({ onNext, onBack }: ScreenProps) {
 
         <Text style={[styles.title, { color: colors.text }]}>Quelques réglages</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-          Configure l'essentiel maintenant. Tout est modifiable dans l'onglet Réglages.
+          Configure l&apos;essentiel maintenant. Tout est modifiable dans l&apos;onglet Réglages.
         </Text>
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>Unités</Text>
           <Text style={[styles.sectionHint, { color: colors.textSecondary }]}>
-            Tous les poids s'adaptent automatiquement.
+            Tous les poids s&apos;adaptent automatiquement.
           </Text>
           <SegmentedControl
             options={UNITS_OPTIONS}
@@ -135,7 +135,7 @@ export function SettingsIntroScreen({ onNext, onBack }: ScreenProps) {
 
         <View style={[styles.infoBlock, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Text style={[styles.infoText, { color: colors.textSecondary }]}>
-            Les notifications de rappel sont configurables dans l'onglet Réglages après le lancement.
+            Les notifications de rappel sont configurables dans l&apos;onglet Réglages après le lancement.
           </Text>
         </View>
       </ScrollView>
