@@ -1,7 +1,7 @@
 import { Spacing } from '@/constants/Spacing';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { LetterSpacing, FontFamily} from '@/constants/Typography';
-import { Swipeable } from 'react-native-gesture-handler';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { Ionicons } from '@expo/vector-icons';
 import { Exercise } from '@/db/types';
 import Colors from '@/constants/Colors';
@@ -40,7 +40,7 @@ export function ExerciseCard({ exercise, onDelete }: ExerciseCardProps) {
   }
 
   return (
-    <Swipeable renderRightActions={onDelete ? renderRightActions : undefined} overshootRight={false}>
+    <ReanimatedSwipeable renderRightActions={onDelete ? renderRightActions : undefined} overshootRight={false}>
       <View
         style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
         accessibilityLabel={`Exercice ${exercise.name}`}
@@ -55,7 +55,7 @@ export function ExerciseCard({ exercise, onDelete }: ExerciseCardProps) {
           </Text>
         )}
       </View>
-    </Swipeable>
+    </ReanimatedSwipeable>
   );
 }
 
