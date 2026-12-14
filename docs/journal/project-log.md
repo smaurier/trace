@@ -18,14 +18,16 @@ Journal chronologique du projet, du lancement à la release. Chaque session est 
   - `Swipeable` retiré de gesture-handler 3 → `ReanimatedSwipeable` (ExerciseCard).
   - Nouvelles règles `react-hooks/refs` : refs fixées au montage → `useState` à initialiseur paresseux.
   - `unstable_settings.initialRouteName` → `anchor` (déprécié en SDK 58).
-  - Preset Jest de RN déplacé dans `@react-native/jest-preset` ; `react-test-renderer` 19.3.0 ajouté pour Testing Library 13.
+  - Preset Jest de RN déplacé dans `@react-native/jest-preset`, aligné sur la version mineure de RN.
+  - **Testing Library 13 → 14** : expo-router 58 la déclare en pair (`>= 14`), npm 10 refusait la v13. `render`, `renderHook`, `act`, `fireEvent` et `rerender` sont devenus asynchrones : `await` ajouté partout (5 fichiers), contre-épreuve faite (un test cassé exprès rougit).
+- **Lockfile valide en npm 10 et npm 11** : la CI (Node 22, npm 10) refusait le lockfile écrit en npm 11. Causes : pair ESLint 8 de `eslint-plugin-react-native-a11y` (ESLint 9 déclaré en direct + override `$eslint`), pair `@react-native/metro-config: "*"` de worklets (ajouté en dev, version de RN), et overrides à clé par plage que `npm ci` n'applique pas comme `npm install` (remplacés par `glob` inconditionnel et des overrides ciblés par parent). Lockfile régénéré en npm 10, `npm ci` vérifié dans les deux versions.
 - **Import GPX réparé** : il appelait `readAsStringAsync` depuis `expo-file-system`, méthode qui lève une erreur depuis le SDK 54. L'import affichait donc toujours « Impossible de lire ce fichier GPX ». Remplacé par `new File(uri).text()`.
 - **Alertes Dependabot** : `zod` corrigé, overrides `glob` ≥ 14.0.6 et `babel-jest` 30 (couverture vérifiée). Reste `css-what` (via `react-native-qrcode-svg` → `react-native-svg/css`) : embarqué mais jamais exécuté, le QR code est rendu sans `logo`.
 
 ### Décisions
 
 - **Un SDK à la fois**, recommandation d'Expo : chaque rupture est attribuable à sa marche (un commit par SDK).
-- **Testing Library reste en v13** avec `react-test-renderer` : la v14 rend `render`, `renderHook`, `act` et `fireEvent` asynchrones (une cinquantaine d'appels), et un `await` oublié donne un test vert à tort. Migration à faire à part.
+- **Overrides npm : jamais de clé par plage** (`paquet@>=x <y`) : `npm install` et la validation de `npm ci` ne l'appliquent pas pareil, d'où un lockfile « pas synchronisé ». Override inconditionnel ou ciblé par parent.
 - **css-what non forcé en v8** sous css-select 5 : combinaison non testée sur un chemin mort. Si un logo est ajouté au QR code un jour, la question se rouvre.
 
 ### À vérifier sur téléphone (build preview)
@@ -35,7 +37,6 @@ Journal chronologique du projet, du lancement à la release. Chaque session est 
 ### Prochaine session
 
 - Build preview APK sur le SDK 58 et tests ci-dessus.
-- Migration Testing Library 14.
 
 
 ## S53 — 2026-06-22 — Beta-ready : Sentry + God Component refactor + eas.json v1.24.9

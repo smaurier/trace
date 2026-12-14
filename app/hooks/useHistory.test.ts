@@ -1,4 +1,4 @@
-import { act, create } from 'react-test-renderer';
+import { act, render } from '@testing-library/react-native';
 import React from 'react';
 import { useHistory } from './useHistory';
 import { HistoryService } from '../services/HistoryService';
@@ -51,10 +51,8 @@ describe('useHistory', () => {
       return null;
     }
 
-    // Synchronous render — captures initial state
-    act(() => {
-      create(React.createElement(TestComponent));
-    });
+    // First render captured before the pending promise resolves
+    await render(React.createElement(TestComponent));
 
     // First render should have isLoading=true and sections=[]
     expect(renders[0].isLoading).toBe(true);
@@ -74,9 +72,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.isLoading).toBe(false);
     expect(hookResult.sections).toEqual([]);
@@ -98,9 +94,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.sections).toHaveLength(1);
     expect(hookResult.sections[0].data).toHaveLength(3);
@@ -121,9 +115,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.sections).toHaveLength(2);
     // DESC : mai 2026 avant avril 2026
@@ -146,9 +138,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.sections[0].title).toBe('Mai 2026 · 3 séances');
   });
@@ -166,9 +156,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.sections[0].title).toBe('Mai 2026 · 1 séance');
   });
@@ -183,9 +171,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.error).toBe('DB error');
     expect(hookResult.isLoading).toBe(false);
@@ -211,9 +197,7 @@ describe('useHistory', () => {
       return null;
     }
 
-    await act(async () => {
-      create(React.createElement(TestComponent));
-    });
+    await render(React.createElement(TestComponent));
 
     expect(hookResult.sections[0].data).toHaveLength(1);
 

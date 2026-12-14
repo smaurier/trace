@@ -14,15 +14,15 @@ describe('useTimer', () => {
     jest.clearAllTimers();
   });
 
-  it('counts down after reset then start', () => {
-    const { result } = renderHook(() => useTimer(120));
+  it('counts down after reset then start', async () => {
+    const { result } = await renderHook(() => useTimer(120));
 
-    act(() => {
+    await act(() => {
       result.current.reset(5);
     });
     expect(result.current.remaining).toBe(5);
 
-    act(() => {
+    await act(() => {
       result.current.start();
       jest.advanceTimersByTime(2000);
     });
@@ -31,10 +31,10 @@ describe('useTimer', () => {
     expect(result.current.isRunning).toBe(true);
   });
 
-  it('stops when reaching zero', () => {
-    const { result } = renderHook(() => useTimer(120));
+  it('stops when reaching zero', async () => {
+    const { result } = await renderHook(() => useTimer(120));
 
-    act(() => {
+    await act(() => {
       result.current.reset(2);
       result.current.start();
       jest.advanceTimersByTime(3000);
@@ -44,15 +44,15 @@ describe('useTimer', () => {
     expect(result.current.isRunning).toBe(false);
   });
 
-  it('reset and start are stable references across renders', () => {
-    const { result, rerender } = renderHook(() => useTimer(120));
+  it('reset and start are stable references across renders', async () => {
+    const { result, rerender } = await renderHook(() => useTimer(120));
     const resetRef1 = result.current.reset;
     const startRef1 = result.current.start;
 
-    act(() => {
+    await act(() => {
       result.current.reset(10);
     });
-    rerender({});
+    await rerender({});
 
     expect(result.current.reset).toBe(resetRef1);
     expect(result.current.start).toBe(startRef1);
