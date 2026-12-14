@@ -1,5 +1,5 @@
 import { Spacing } from '@/constants/Spacing';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useFocusEffect } from 'expo-router';
@@ -244,7 +244,7 @@ export default function HomeScreen() {
           </PressableA11y>
           {!hasExercises && (
             <Text style={[styles.emptyHint, { color: colors.textSecondary }]}>
-              Cette séance n'a pas encore d'exercices.
+              Cette séance n&apos;a pas encore d&apos;exercices.
             </Text>
           )}
         </View>

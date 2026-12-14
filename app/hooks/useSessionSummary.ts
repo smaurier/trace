@@ -59,13 +59,13 @@ export function useSessionSummary(
       new SQLiteWorkoutExerciseRepository(db),
       new SQLiteExerciseRepository(db),
     ).detectPlateaus(sessionLogId!).then(setPlateaus).catch(console.error);
-  }, [isActive, sessionLogId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isActive, sessionLogId]);
 
   const [rpeLabel, setRpeLabel] = useState<'Facile' | 'Normal' | 'Difficile' | null>(null);
   useEffect(() => {
     if (!isActive) return;
     makeSessionService().getSessionRPELabel(sessionLogId!).then(setRpeLabel).catch(console.error);
-  }, [isActive, sessionLogId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isActive, sessionLogId]);
 
   const [prevSummary, setPrevSummary] = useState<{ volume: number; sets: number } | null>(null);
   useEffect(() => {
@@ -74,7 +74,7 @@ export function useSessionSummary(
       .getPreviousSessionSummary(workoutId, sessionLogId!)
       .then(setPrevSummary)
       .catch(console.error);
-  }, [isActive, sessionLogId, workoutId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isActive, sessionLogId, workoutId]);
 
   useEffect(() => {
     if (!isActive || !isDeloadSession) return;
@@ -83,7 +83,7 @@ export function useSessionSummary(
       new SQLiteSettingsRepository(db),
       new SQLiteSessionLogRepository(db),
     ).recordDeload(new Date().toISOString()).catch(console.error);
-  }, [isActive, isDeloadSession]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isActive, isDeloadSession]);
 
   const [selectedMood, setSelectedMood] = useState<1 | 2 | 3 | undefined>(undefined);
   const handleMoodSelect = useCallback(async (mood: 1 | 2 | 3) => {
@@ -120,7 +120,7 @@ export function useSessionSummary(
         setEmptyCardioSetLogIds(empty.map(l => l.id));
       })
       .catch(console.error);
-  }, [isActive, sessionLogId, exercises]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isActive, sessionLogId, exercises]);
 
   const handleSaveCardioData = useCallback(async (
     durationSeconds: number | null,

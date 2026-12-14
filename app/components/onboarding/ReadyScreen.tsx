@@ -21,7 +21,7 @@ export function ReadyScreen({ wizardState, onNext, isReview }: ScreenProps) {
 
         {!isReview && (
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            Tout est prêt. Lance ta première séance depuis l'accueil.
+            Tout est prêt. Lance ta première séance depuis l&apos;accueil.
           </Text>
         )}
 

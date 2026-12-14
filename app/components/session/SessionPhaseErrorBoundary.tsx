@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { PressableA11y } from '@/components/ui/PressableA11y';
 import { FontFamily, LetterSpacing } from '@/constants/Typography';
 import { Spacing } from '@/constants/Spacing';
 import { Radius } from '@/constants/Radius';
@@ -37,12 +38,12 @@ export class SessionPhaseErrorBoundary extends Component<Props, State> {
           {this.state.message && (
             <Text style={styles.detail}>{this.state.message}</Text>
           )}
-          <Pressable style={styles.retryBtn} onPress={this.handleRetry}>
+          <PressableA11y accessibilityLabel="Réessayer" style={styles.retryBtn} onPress={this.handleRetry}>
             <Text style={styles.retryLabel}>RÉESSAYER</Text>
-          </Pressable>
-          <Pressable style={styles.backBtn} onPress={this.props.onBack}>
+          </PressableA11y>
+          <PressableA11y accessibilityLabel="Quitter la séance" style={styles.backBtn} onPress={this.props.onBack}>
             <Text style={styles.backLabel}>QUITTER LA SÉANCE</Text>
-          </Pressable>
+          </PressableA11y>
         </View>
       );
     }
