@@ -18,7 +18,7 @@ interface ThemeContextProviderProps {
 }
 
 export function ThemeContextProvider({ initialPreference, repo, children }: ThemeContextProviderProps) {
-  const osScheme = useColorSchemeRN() ?? 'light';
+  const osScheme = useColorSchemeRN() === 'dark' ? 'dark' : 'light';
   const [preference, setPreference] = useState<ThemePreference>(initialPreference);
 
   const resolved: 'light' | 'dark' = preference === 'system' ? osScheme : preference;
