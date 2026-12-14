@@ -4,6 +4,40 @@ Journal chronologique du projet, du lancement à la release. Chaque session est 
 
 ---
 
+## S54 · 2026-12-14 · Expo SDK 58, CI verte, doc reconstruite
+
+### Livré
+
+- **CI et lint (PR #3)** : le lint échouait depuis juin (13 erreurs, 35 avertissements avec `--max-warnings 0`), donc la CI de `main` était rouge et ses tests jamais exécutés. Corrigé sans changer le rendu. La CI tourne aussi sur les PR, en Node 22.
+- **Doc (PR #4)** : le build VitePress était cassé (`"type": "module"` manquant, trois passages du journal lus comme des balises par Vue, moustaches évaluées dans le code en ligne : `v-pre` ajouté). Override `vite` ^6.4.4 : `npm audit` à 0 dans `docs/`. La CI construit la doc.
+- **Expo SDK 54 → 58**, une marche à la fois (55, 56, 57, 58), chacune vérifiée par `expo-doctor`, tsc, lint, jest 593/593 et `expo export --platform android` :
+  - RN 0.81 → 0.88, React 19.1 → 19.3, TypeScript 6, Jest 30, Sentry 8, gesture-handler 3.
+  - `ColorSchemeName` admet `'unspecified'` : tout ce qui n'est pas `'dark'` retombe sur clair.
+  - Imports `@react-navigation/*` → `expo-router/react-navigation` (codemod officiel).
+  - `expo-navigation-bar` : `setBackgroundColorAsync` / `setButtonStyleAsync` retirées → `<NavigationBar style>` à côté de `<StatusBar>`.
+  - `Swipeable` retiré de gesture-handler 3 → `ReanimatedSwipeable` (ExerciseCard).
+  - Nouvelles règles `react-hooks/refs` : refs fixées au montage → `useState` à initialiseur paresseux.
+  - `unstable_settings.initialRouteName` → `anchor` (déprécié en SDK 58).
+  - Preset Jest de RN déplacé dans `@react-native/jest-preset` ; `react-test-renderer` 19.3.0 ajouté pour Testing Library 13.
+- **Import GPX réparé** : il appelait `readAsStringAsync` depuis `expo-file-system`, méthode qui lève une erreur depuis le SDK 54. L'import affichait donc toujours « Impossible de lire ce fichier GPX ». Remplacé par `new File(uri).text()`.
+- **Alertes Dependabot** : `zod` corrigé, overrides `glob` ≥ 14.0.6 et `babel-jest` 30 (couverture vérifiée). Reste `css-what` (via `react-native-qrcode-svg` → `react-native-svg/css`) : embarqué mais jamais exécuté, le QR code est rendu sans `logo`.
+
+### Décisions
+
+- **Un SDK à la fois**, recommandation d'Expo : chaque rupture est attribuable à sa marche (un commit par SDK).
+- **Testing Library reste en v13** avec `react-test-renderer` : la v14 rend `render`, `renderHook`, `act` et `fireEvent` asynchrones (une cinquantaine d'appels), et un `await` oublié donne un test vert à tort. Migration à faire à part.
+- **css-what non forcé en v8** sous css-select 5 : combinaison non testée sur un chemin mort. Si un logo est ajouté au QR code un jour, la question se rouvre.
+
+### À vérifier sur téléphone (build preview)
+
+- Barre de navigation Android en clair et en sombre, suppression d'un exercice par glissement, import GPX, scan de QR code, notifications de rappel, remontée Sentry.
+
+### Prochaine session
+
+- Build preview APK sur le SDK 58 et tests ci-dessus.
+- Migration Testing Library 14.
+
+
 ## S53 — 2026-06-22 — Beta-ready : Sentry + God Component refactor + eas.json v1.24.9
 
 ### Livré

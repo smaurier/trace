@@ -6,7 +6,7 @@
 
 | Couche | Technologie |
 |--------|-------------|
-| Framework | React Native + Expo SDK 54 |
+| Framework | React Native + Expo SDK 58 |
 | Navigation | Expo Router (file-based) |
 | Stockage | SQLite (expo-sqlite) |
 | Langage | TypeScript strict |
