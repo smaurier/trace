@@ -21,8 +21,8 @@ jest.mock('@/components/ui/PressableA11y', () => {
 });
 
 describe('ResumeSessionCard', () => {
-  it('affiche le nom du workout et le serieLabel', () => {
-    const { getByText } = render(
+  it('affiche le nom du workout et le serieLabel', async () => {
+    const { getByText } = await render(
       <ResumeSessionCard
         workoutName="PPL Push"
         serieLabel="2 séries complétées"
@@ -33,16 +33,16 @@ describe('ResumeSessionCard', () => {
     expect(getByText('2 séries complétées')).toBeTruthy();
   });
 
-  it('appelle onPress au tap', () => {
+  it('appelle onPress au tap', async () => {
     const onPress = jest.fn();
-    const { getByText } = render(
+    const { getByText } = await render(
       <ResumeSessionCard
         workoutName="PPL Push"
         serieLabel="2 séries complétées"
         onPress={onPress}
       />
     );
-    fireEvent.press(getByText('Reprendre →'));
+    await fireEvent.press(getByText('Reprendre →'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

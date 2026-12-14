@@ -51,25 +51,25 @@ function makeExercise(name: string, weight: number | null = 80, sets = 3): Worko
 }
 
 describe('computeNextLabel', () => {
-  it('returns exercise name when exercise changes', () => {
+  it('returns exercise name when exercise changes', async () => {
     const exercises = [makeExercise('Squat barre'), makeExercise('Rowing barre')];
     const next: SessionPosition = { exerciseIdx: 1, blockIdx: 0, setIdx: 0 };
     expect(computeNextLabel(next, exercises, true)).toBe('Exercice suivant : Rowing barre');
   });
 
-  it('returns set info within same exercise with weight', () => {
+  it('returns set info within same exercise with weight', async () => {
     const exercises = [makeExercise('Squat barre', 80, 4)];
     const next: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 2 };
     expect(computeNextLabel(next, exercises, false)).toBe('Série 3/4 — 80kg');
   });
 
-  it('omits weight when null', () => {
+  it('omits weight when null', async () => {
     const exercises = [makeExercise('Tractions', null, 3)];
     const next: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 1 };
     expect(computeNextLabel(next, exercises, false)).toBe('Série 2/3');
   });
 
-  it('shows set 1/N for first set', () => {
+  it('shows set 1/N for first set', async () => {
     const exercises = [makeExercise('Squat barre', 100, 4)];
     const next: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 0 };
     expect(computeNextLabel(next, exercises, false)).toBe('Série 1/4 — 100kg');
@@ -77,25 +77,25 @@ describe('computeNextLabel', () => {
 });
 
 describe('advancePosition', () => {
-  it('advances setIdx within block', () => {
+  it('advances setIdx within block', async () => {
     const exercises = [makeExercise('A', 80, 3)];
     const pos: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 0 };
     expect(advancePosition(pos, exercises)).toEqual({ exerciseIdx: 0, blockIdx: 0, setIdx: 1 });
   });
 
-  it('returns null at last set of last exercise', () => {
+  it('returns null at last set of last exercise', async () => {
     const exercises = [makeExercise('A', 80, 2)];
     const pos: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 1 };
     expect(advancePosition(pos, exercises)).toBeNull();
   });
 
-  it('advances to next exercise', () => {
+  it('advances to next exercise', async () => {
     const exercises = [makeExercise('A', 80, 1), makeExercise('B', 80, 1)];
     const pos: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 0 };
     expect(advancePosition(pos, exercises)).toEqual({ exerciseIdx: 1, blockIdx: 0, setIdx: 0 });
   });
 
-  it('advances to next block within same exercise', () => {
+  it('advances to next block within same exercise', async () => {
     const exercise: WorkoutExerciseDetail = {
       ...makeExercise('A', 80, 1),
       blocks: [
@@ -107,14 +107,14 @@ describe('advancePosition', () => {
     expect(advancePosition(pos, [exercise])).toEqual({ exerciseIdx: 0, blockIdx: 1, setIdx: 0 });
   });
 
-  it('returns null for empty exercises array', () => {
+  it('returns null for empty exercises array', async () => {
     const pos: SessionPosition = { exerciseIdx: 0, blockIdx: 0, setIdx: 0 };
     expect(advancePosition(pos, [])).toBeNull();
   });
 });
 
 describe('computeNextLabel edge cases', () => {
-  it('returns empty string when exerciseIdx is out of bounds', () => {
+  it('returns empty string when exerciseIdx is out of bounds', async () => {
     const exercises = [makeExercise('A')];
     const next: SessionPosition = { exerciseIdx: 5, blockIdx: 0, setIdx: 0 };
     expect(computeNextLabel(next, exercises, true)).toBe('Exercice suivant : ');
@@ -122,7 +122,7 @@ describe('computeNextLabel edge cases', () => {
 });
 
 describe('UseSessionResult interface includes markStartingWeightDone', () => {
-  it('markStartingWeightDone exists as key in UseSessionResult type', () => {
+  it('markStartingWeightDone exists as key in UseSessionResult type', async () => {
     // Test de type compilé : si UseSessionResult n'a pas markStartingWeightDone,
     // l'assignation suivante échoue à la compilation TypeScript
     const key: keyof import('./useSession').UseSessionResult = 'markStartingWeightDone';
@@ -131,8 +131,8 @@ describe('UseSessionResult interface includes markStartingWeightDone', () => {
 });
 
 describe('useSession avec initialSession', () => {
-  it('démarre en phase running (pas checkin) si initialSession fourni', () => {
-    const { result } = renderHook(() =>
+  it('démarre en phase running (pas checkin) si initialSession fourni', async () => {
+    const { result } = await renderHook(() =>
       useSession(1, [], {
         sessionLogId: 42,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 1 },
@@ -146,8 +146,8 @@ describe('useSession avec initialSession', () => {
     expect(result.current.sessionLogId).toBe(42);
   });
 
-  it('initialise totalSetsLogged et totalVolume depuis initialSession', () => {
-    const { result } = renderHook(() =>
+  it('initialise totalSetsLogged et totalVolume depuis initialSession', async () => {
+    const { result } = await renderHook(() =>
       useSession(1, [], {
         sessionLogId: 42,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 1 },
@@ -161,8 +161,8 @@ describe('useSession avec initialSession', () => {
     expect(result.current.totalVolume).toBe(480);
   });
 
-  it('expose pauseSession dans le résultat', () => {
-    const { result } = renderHook(() => useSession(1, []));
+  it('expose pauseSession dans le résultat', async () => {
+    const { result } = await renderHook(() => useSession(1, []));
     expect(typeof result.current.pauseSession).toBe('function');
   });
 });
@@ -207,9 +207,9 @@ describe('useSession — flow warmup', () => {
     };
   }
 
-  it('confirmTransition avec exercice qualifié (weight ≥ 40, fixed) → phase devient warmup', () => {
+  it('confirmTransition avec exercice qualifié (weight ≥ 40, fixed) → phase devient warmup', async () => {
     const exercises = [makeExerciseWithWeight(80)];
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, exercises, {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 0 },
@@ -219,16 +219,16 @@ describe('useSession — flow warmup', () => {
         volume: 0,
       })
     );
-    act(() => {
+    await act(() => {
       result.current.confirmTransition();
     });
     expect(result.current.phase).toBe('warmup');
     expect(result.current.warmupWorkWeight).toBe(80);
   });
 
-  it('confirmTransition avec exercice non qualifié (weight < 40) → phase devient running', () => {
+  it('confirmTransition avec exercice non qualifié (weight < 40) → phase devient running', async () => {
     const exercises = [makeExerciseWithWeight(30)];
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, exercises, {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 0 },
@@ -238,15 +238,15 @@ describe('useSession — flow warmup', () => {
         volume: 0,
       })
     );
-    act(() => {
+    await act(() => {
       result.current.confirmTransition();
     });
     expect(result.current.phase).toBe('running');
   });
 
-  it('confirmWarmup → phase devient running depuis warmup', () => {
+  it('confirmWarmup → phase devient running depuis warmup', async () => {
     const exercises = [makeExerciseWithWeight(80)];
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, exercises, {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 0 },
@@ -256,11 +256,11 @@ describe('useSession — flow warmup', () => {
         volume: 0,
       })
     );
-    act(() => {
+    await act(() => {
       result.current.confirmTransition();
     });
     expect(result.current.phase).toBe('warmup');
-    act(() => {
+    await act(() => {
       result.current.confirmWarmup();
     });
     expect(result.current.phase).toBe('running');
@@ -314,37 +314,37 @@ function makeDetails() {
 }
 
 describe('advancePosition — supersets', () => {
-  it('A→B : avance au prochain exercice du groupe, même setIdx', () => {
+  it('A→B : avance au prochain exercice du groupe, même setIdx', async () => {
     const details = makeDetails();
     const next = advancePosition({ exerciseIdx: 1, blockIdx: 0, setIdx: 0 }, details);
     expect(next).toEqual({ exerciseIdx: 2, blockIdx: 0, setIdx: 0 });
   });
 
-  it('B→C : avance encore dans le groupe', () => {
+  it('B→C : avance encore dans le groupe', async () => {
     const details = makeDetails();
     const next = advancePosition({ exerciseIdx: 2, blockIdx: 0, setIdx: 0 }, details);
     expect(next).toEqual({ exerciseIdx: 3, blockIdx: 0, setIdx: 0 });
   });
 
-  it('C (dernier du groupe) → A tour suivant (setIdx+1)', () => {
+  it('C (dernier du groupe) → A tour suivant (setIdx+1)', async () => {
     const details = makeDetails();
     const next = advancePosition({ exerciseIdx: 3, blockIdx: 0, setIdx: 0 }, details);
     expect(next).toEqual({ exerciseIdx: 1, blockIdx: 0, setIdx: 1 });
   });
 
-  it('C dernier tour → exercice standalone après le groupe', () => {
+  it('C dernier tour → exercice standalone après le groupe', async () => {
     const details = makeDetails();
     const next = advancePosition({ exerciseIdx: 3, blockIdx: 0, setIdx: 2 }, details);
     expect(next).toEqual({ exerciseIdx: 4, blockIdx: 0, setIdx: 0 });
   });
 
-  it('C dernier tour sans exercice suivant → null', () => {
+  it('C dernier tour sans exercice suivant → null', async () => {
     const details = [makeDetail(0, SUPERSET_GROUP_ID), makeDetail(1, SUPERSET_GROUP_ID)];
     const next = advancePosition({ exerciseIdx: 1, blockIdx: 0, setIdx: 2 }, details);
     expect(next).toBeNull();
   });
 
-  it('groupe à un seul membre avec 1 set : null', () => {
+  it('groupe à un seul membre avec 1 set : null', async () => {
     const details = [makeDetail(0, 99, 1)];
     const next = advancePosition({ exerciseIdx: 0, blockIdx: 0, setIdx: 0 }, details);
     expect(next).toBeNull();
@@ -352,7 +352,7 @@ describe('advancePosition — supersets', () => {
 });
 
 describe('isSupersetForward', () => {
-  it('A→B dans le même groupe → true', () => {
+  it('A→B dans le même groupe → true', async () => {
     const details = makeDetails();
     expect(isSupersetForward(
       { exerciseIdx: 1, blockIdx: 0, setIdx: 0 },
@@ -361,7 +361,7 @@ describe('isSupersetForward', () => {
     )).toBe(true);
   });
 
-  it('C→A (retour début de groupe) → false', () => {
+  it('C→A (retour début de groupe) → false', async () => {
     const details = makeDetails();
     expect(isSupersetForward(
       { exerciseIdx: 3, blockIdx: 0, setIdx: 0 },
@@ -412,7 +412,7 @@ describe('useSession — dropset routing', () => {
   }
 
   it('rest_duration=0 dans même bloc → phase running directement (pas de rest)', async () => {
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, [makeDropsetExercise()], {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 0 },
@@ -457,7 +457,7 @@ describe('useSession — dropset routing', () => {
         ],
       }],
     };
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, [exerciseWith4Sets], {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 2 },
@@ -480,7 +480,7 @@ describe('useSession — dropset routing', () => {
       ...squatEx,
       blocks: [{ ...squatEx.blocks[0], sets: [setWithZeroRest] }],
     };
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useSession(1, [squatExWithZeroRest, makeExercise('Bench', 60, 1)], {
         sessionLogId: 1,
         position: { exerciseIdx: 0, blockIdx: 0, setIdx: 0 },
@@ -507,7 +507,7 @@ describe('useSession — substituteCurrentExercise', () => {
     description: null,
   };
 
-  function makeSessionWithExercise() {
+  async function makeSessionWithExercise() {
     const exercises = [makeExercise('Développé Barre', 80, 3)];
     return renderHook(() =>
       useSession(1, exercises, {
@@ -521,31 +521,31 @@ describe('useSession — substituteCurrentExercise', () => {
     );
   }
 
-  it('currentExercise.exercise.name retourne le remplaçant après substitution', () => {
-    const { result } = makeSessionWithExercise();
+  it('currentExercise.exercise.name retourne le remplaçant après substitution', async () => {
+    const { result } = await makeSessionWithExercise();
     expect(result.current.currentExercise?.exercise.name).toBe('Développé Barre');
-    act(() => {
+    await act(() => {
       result.current.substituteCurrentExercise(replacement);
     });
     expect(result.current.currentExercise?.exercise.name).toBe('Développé Haltères');
     expect(result.current.currentExercise?.exercise.id).toBe(99);
   });
 
-  it('isCurrentExerciseSubstituted reflète l\'état de substitution', () => {
-    const { result } = makeSessionWithExercise();
+  it('isCurrentExerciseSubstituted reflète l\'état de substitution', async () => {
+    const { result } = await makeSessionWithExercise();
     expect(result.current.isCurrentExerciseSubstituted).toBe(false);
-    act(() => {
+    await act(() => {
       result.current.substituteCurrentExercise(replacement);
     });
     expect(result.current.isCurrentExerciseSubstituted).toBe(true);
   });
 
-  it('currentSet reste inchangé après substitution — id, reps_min, weight identiques', () => {
-    const { result } = makeSessionWithExercise();
+  it('currentSet reste inchangé après substitution — id, reps_min, weight identiques', async () => {
+    const { result } = await makeSessionWithExercise();
     const setIdBefore = result.current.currentSet?.id;
     const repsMinBefore = result.current.currentSet?.reps_min;
     const weightBefore = result.current.currentSet?.weight;
-    act(() => {
+    await act(() => {
       result.current.substituteCurrentExercise(replacement);
     });
     expect(result.current.currentSet?.id).toBe(setIdBefore);

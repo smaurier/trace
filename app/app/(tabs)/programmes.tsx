@@ -2,7 +2,7 @@ import { Spacing } from '@/constants/Spacing';
 import { FlatList, View, Text, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState, useEffect } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from 'expo-router/react-navigation';
 import { Ionicons } from '@expo/vector-icons';
 import { usePrograms } from '@/hooks/usePrograms';
 import { PressableA11y } from '@/components/ui/PressableA11y';

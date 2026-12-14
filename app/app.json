@@ -45,7 +45,9 @@
       "expo-localization",
       "expo-notifications",
       "expo-camera",
-      "@sentry/react-native"
+      "@sentry/react-native",
+      "expo-sharing",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true

@@ -114,9 +114,7 @@ export default function ExerciseProgressionScreen() {
 
   const { history: exerciseHistory, isLoading: histLoading, error: histError } = useExerciseHistory(Number(exerciseId));
 
-  const goalServiceRef = useRef<GoalService | null>(null);
-  if (goalServiceRef.current == null) goalServiceRef.current = makeGoalService();
-  const goalService = goalServiceRef.current;
+  const [goalService] = useState(makeGoalService);
 
   const [goal, setGoal] = useState<Goal | null>(null);
   const [goalSheetVisible, setGoalSheetVisible] = useState(false);

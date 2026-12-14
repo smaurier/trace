@@ -82,7 +82,7 @@ describe('useHomeWorkout', () => {
       findLatestDatesPerWorkout: jest.fn(),
     }));
 
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     expect(result.current.loading).toBe(true);
 
     await act(async () => { resolvePrograms([]); });
@@ -93,7 +93,7 @@ describe('useHomeWorkout', () => {
 
   it('hasActiveProgram est false si aucun programme actif', async () => {
     setupMocks({ activeProgram: false });
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
@@ -104,7 +104,7 @@ describe('useHomeWorkout', () => {
 
   it('retourne les workouts triés et la suggestion du cycle', async () => {
     setupMocks({ workouts: [workout2, workout1, workout3], suggested: workout2 });
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
@@ -118,13 +118,13 @@ describe('useHomeWorkout', () => {
 
   it('selectWorkout change selectedWorkout et isSuggestion', async () => {
     setupMocks({ suggested: workout1 });
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
     expect(result.current.isSuggestion).toBe(true);
 
-    act(() => { result.current.selectWorkout(workout2); });
+    await act(() => { result.current.selectWorkout(workout2); });
     expect(result.current.selectedWorkout?.id).toBe(workout2.id);
     expect(result.current.isSuggestion).toBe(false);
   });
@@ -132,7 +132,7 @@ describe('useHomeWorkout', () => {
   it('expose les lastDates retournées par le repo', async () => {
     const dates = new Map([[1, '2026-01-10T10:00:00.000Z'], [2, null], [3, '2026-01-08T10:00:00.000Z']]);
     setupMocks({ dates });
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
@@ -146,7 +146,7 @@ describe('useHomeWorkout', () => {
       findAll: jest.fn().mockRejectedValue(new Error('DB error')),
     }));
 
-    const { result } = renderHook(() => useHomeWorkout());
+    const { result } = await renderHook(() => useHomeWorkout());
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });

@@ -3,7 +3,7 @@ import { useState, useCallback } from 'react';
 import { LetterSpacing, FontFamily} from '@/constants/Typography';
 import { View, Text, TextInput, ScrollView, StyleSheet, Alert } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system';
+import { File } from 'expo-file-system';
 import { useRouter } from 'expo-router';
 import { PressableA11y } from '@/components/ui/PressableA11y';
 import Colors from '@/constants/Colors';
@@ -60,7 +60,7 @@ export default function ImportGpxScreen() {
     if (result.canceled || result.assets.length === 0) return;
     const uri = result.assets[0].uri;
     try {
-      const content = await FileSystem.readAsStringAsync(uri);
+      const content = await new File(uri).text();
       const data = parseGpxFile(content);
       setGpxData(data);
       setDistanceKmEdited((data.distanceMeters / 1000).toFixed(2));

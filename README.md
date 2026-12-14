@@ -8,7 +8,7 @@ Application mobile de suivi d'entraînement musculaire. Remplace le carnet papie
 
 ## Stack
 
-- **React Native** + **Expo SDK 54**
+- **React Native** + **Expo SDK 58**
 - **Navigation** : Expo Router (file-based)
 - **Stockage** : SQLite via `expo-sqlite` — 100 % local, zéro backend
 - **Langage** : TypeScript strict

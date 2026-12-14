@@ -4,6 +4,6 @@ import { ThemeContext } from '@/contexts/ThemeContext';
 
 export const useColorScheme = (): 'light' | 'dark' => {
   const themeCtx = useContext(ThemeContext);
-  const osScheme = useColorSchemeRN() ?? 'light';
+  const osScheme = useColorSchemeRN() === 'dark' ? 'dark' : 'light';
   return themeCtx?.resolved ?? osScheme;
 };
