@@ -259,8 +259,8 @@ function SessionContent({ workoutId, initialSession, conflict }: SessionContentP
   }, [session, router]);
 
   const runningPhaseRef = useRef<RunningPhaseHandle | null>(null);
-  const resumeTimerForSetId = useRef<number | null>(
-    initialSession?.timerState != null ? session.currentSet?.id ?? null : null
+  const [resumeTimerForSetId] = useState<number | null>(
+    () => initialSession?.timerState != null ? session.currentSet?.id ?? null : null
   );
 
   const abandonSheetRef = useRef<BottomSheetModal>(null);
@@ -373,8 +373,8 @@ function SessionContent({ workoutId, initialSession, conflict }: SessionContentP
                 supersetExerciseNames={getSupersetExerciseNames(session.position, deloadedExercises)}
                 onSubstituteExercise={session.substituteCurrentExercise}
                 isSubstituted={session.isCurrentExerciseSubstituted}
-                initialCountdown={session.currentSet.id === resumeTimerForSetId.current ? initialSession?.timerState?.countdown : undefined}
-                initialTimerStarted={session.currentSet.id === resumeTimerForSetId.current ? initialSession?.timerState?.started : undefined}
+                initialCountdown={session.currentSet.id === resumeTimerForSetId ? initialSession?.timerState?.countdown : undefined}
+                initialTimerStarted={session.currentSet.id === resumeTimerForSetId ? initialSession?.timerState?.started : undefined}
                 onFinish={session.finishEarly}
               />
             )}

@@ -7,7 +7,7 @@ import {
   Inter_700Bold,
   Inter_900Black,
 } from '@expo-google-fonts/inter';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router/react-navigation';
 import { useURL } from 'expo-linking';
 import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -16,7 +16,7 @@ import 'react-native-reanimated';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { StatusBar } from 'expo-status-bar';
-import * as NavigationBar from 'expo-navigation-bar';
+import { NavigationBar } from 'expo-navigation-bar';
 
 import { initDatabase, getDb } from '@/db';
 import { SQLiteSettingsRepository } from '@/repositories/SQLiteSettingsRepository';
@@ -173,17 +173,12 @@ function RootLayoutNav({ onboardingDone }: { onboardingDone: boolean }) {
     }
   }, [onboardingDone, router]);
 
-  useEffect(() => {
-    const isDark = themeCtx.resolved === 'dark';
-    NavigationBar.setBackgroundColorAsync(isDark ? '#0D0D0D' : '#F5F5F5').catch(console.error);
-    NavigationBar.setButtonStyleAsync(isDark ? 'light' : 'dark').catch(console.error);
-  }, [themeCtx.resolved]);
-
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
       <ThemeProvider value={themeCtx.resolved === 'dark' ? DarkTheme : DefaultTheme}>
         <StatusBar style={themeCtx.resolved === 'dark' ? 'light' : 'dark'} />
+        <NavigationBar style={themeCtx.resolved === 'dark' ? 'light' : 'dark'} />
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="add-exercise" options={{ presentation: 'modal', title: 'Nouvel exercice' }} />
