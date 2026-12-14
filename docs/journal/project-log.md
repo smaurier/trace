@@ -571,7 +571,7 @@ Subagent-Driven Development (écriture-plans → T1→T2→T5→T4→T3 séquent
 ### Livré
 - **muscleGroupUtils.ts** : `MacroCategory`, `MuscleDetail`, `MacroGroupVolume`, `MUSCLE_CATEGORY_MAP` (20 muscles → 4 catégories), `getMacroCategory`, `computeVolumeByMuscleGroup`. Attribution : volume une seule fois par catégorie distincte par set, volume complet par muscle individuel. TDD 13 tests. Commit `4ee1f3b`.
 - **ProgressionService.getVolumeByMuscleGroup** : fenêtre 4 semaines glissantes (lundi courant - 21 jours), `Promise.all` setLogs + exercises, délègue à `computeVolumeByMuscleGroup`. TDD 2 nouveaux tests (426/426 total). Commit `6782611`.
-- **MuscleGroupCard.tsx** : card expandable "VOLUME PAR STIMULUS", barre `width: \`${percentage}%\``, expand/collapse par `useState<Set<MacroCategory>>`, `accessibilityState={{ expanded }}`, volumes via `useUnits`. Retourne `null` si données vides. Commit `480357a`.
+- **MuscleGroupCard.tsx** : card expandable "VOLUME PAR STIMULUS", barre `` width: `${percentage}%` ``, expand/collapse par `useState<Set<MacroCategory>>`, `accessibilityState={{ expanded }}`, volumes via `useUnits`. Retourne `null` si données vides. Commit `480357a`.
 - **useProgression.ts** : état `volumeByMuscleGroup: MacroGroupVolume[]`, 5e slot dans `Promise.all`, exposé dans `UseProgressionReturn`.
 - **progression.tsx** : `<MuscleGroupCard data={volumeByMuscleGroup} />` inséré après VolumeBarChart, avant PRs récents.
 - 426/426 tests, 0 erreurs TypeScript, 0 erreurs ESLint.
@@ -694,7 +694,7 @@ v1.8.0 → bump recommandé groupé avec S31 (double progression + détection pl
 - **progression.ts** : `applyProgression` (×1.025 fixe, bugué) supprimée. `calculateProgression` câblée dans `SessionService`.
 - **Règle métier** : tous les sets travail ≥ reps_min → `poids + progression_step`. Sinon hold. Step par défaut : 2.0 kg (DB DEFAULT).
 - **RPE chips** : collecte DB uniquement (`set_logs.rpe`), pas de gate progression. Pour détection plateau (#2) et décharge auto (#3).
-- **repsFeedback.ts** : signature 3 args (`repsStr, repsMin, isBodyweight`). Seuils : >repsMin×1.25 / <repsMin×0.75.
+- **repsFeedback.ts** : signature 3 args (`repsStr, repsMin, isBodyweight`). Seuils : `>repsMin×1.25` / `<repsMin×0.75`.
 - **UI** : `RunningPhase` (useState init reps_min, setLabel fixe, séries restantes simplifiées), `ExerciseTransitionPhase`, `BlockCard`, `EditSetModal` (champ repsMax supprimé, input repsMin pleine largeur).
 - 12 commits, 345/345 tests, 0 erreurs TypeScript.
 
@@ -1426,7 +1426,7 @@ Optimiser l'environnement de travail avec Claude Code : token management, outils
 - **Repository pattern** avant tout service CRUD — découple la logique métier de SQLite, permet les tests sans DB
 - **Contract tests** (`exerciseRepository.contract.ts`) — les tests sont écrits contre l'interface `IExerciseRepository`, pas une implémentation. Même suite de tests utilisable pour InMemory ET SQLite.
 - **Injection de dépendance** — `SQLiteExerciseRepository` reçoit `SQLiteDatabase` en constructeur (pas de `getDb()` hardcodé)
-- **CreateExerciseDto = Omit<Exercise, 'id' | 'created_at'>** — DRY, dérivé du type existant
+- **`CreateExerciseDto = Omit<Exercise, 'id' | 'created_at'>`** — DRY, dérivé du type existant
 
 ### Ce qui a été fait
 - `repositories/IExerciseRepository.ts` — interface contrat
